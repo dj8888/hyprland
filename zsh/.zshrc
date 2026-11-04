@@ -111,7 +111,8 @@ alias tns='tmux-sessionizer'
 alias tks='tmux kill-session -t'
 
 alias ydlls='yt-dlp --live-from-start -P ~/Downloads/'
-alias ydlp='yt-dlp -o "%(playlist_title)s/%(playlist_index)s - %(title)s.%(ext)s" -P "~/Downloads/"'
+alias ydlv='yt-dlp -f "bestvideo[height<=1080]+bestaudio/best[height<=1080]" --embed-subs --embed-thumbnail -P "~/Downloads/"'
+alias ydlp='yt-dlp -f "bestvideo[height<=1080]+bestaudio/best[height<=1080]" --embed-subs --embed-thumbnail --yes-playlist -o "%(playlist_title)s/%(playlist_index)s - %(title)s.%(ext)s" -P "~/Downloads/"'
 
 
 ##flutter binaries (updates as req.)
