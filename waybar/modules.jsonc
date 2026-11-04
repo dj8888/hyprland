@@ -8,12 +8,30 @@
 {
   // Workspaces
   "hyprland/workspaces": {
-    "on-scroll-up": "hyprctl dispatch workspace r-1",
-    "on-scroll-down": "hyprctl dispatch workspace r+1",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"r+1\" })'",
+    "smooth-scrolling-threshold": 4,
     "on-click": "activate",
     "active-only": false,
     "all-outputs": true,
     "format": "{}",
+    "tooltip": true,
+    "tooltips": {
+      "default": "{windows}",
+      "empty": ""
+    },
+    "window-rewrite-default": "{class}",
+    "window-rewrite": {
+      "class<google-chrome>": "\uf268  Chrome",
+      "class<kitty>": "\uf120  Terminal",
+      "class<Spotify>": "\uf1bc  Spotify",
+      "class<firefox>": "\uf269  Firefox",
+      "class<code>": "\uf121  VS Code",
+      "class<org.pwmt.zathura>": "\uf1c1  Zathura",
+      "class<slack>": "\uf198  Slack",
+      "class<discord>": "\uf392  Discord"
+    },
+    "format-window-separator": "\n",
     "format-icons": {
       "urgent": "",
       "active": "",
