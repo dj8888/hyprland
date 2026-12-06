@@ -1,0 +1,81 @@
+# theme.toml — Nord palette, tuned to match the tmux status bar.
+# Nord: bg #3B4252, surface #4C566A, snow #D8DEE9, blue #81A1C1,
+#       cyan #88C0D0, green #A3BE8C, yellow #EBCB8B, red #BF616A, purple #B48EAD.
+
+[mgr]
+cwd = { fg = "#88C0D0", bold = true }
+
+# Dividers between the parent, current, and preview panes
+border_symbol = "│"
+border_style = { fg = "#4C566A" }
+
+[tabs]
+active = { fg = "#000000", bg = "#81A1C1", bold = true }
+inactive = { fg = "#D8DEE9", bg = "#4C566A" }
+sep_inner = { open = "\uE0B2", close = "\uE0B0" }
+sep_outer = { open = "\uE0B6", close = "\uE0B4" }
+
+[mode]
+normal_main = { fg = "#000000", bg = "#81A1C1", bold = true }
+normal_alt = { fg = "#D8DEE9", bg = "#4C566A" }
+
+select_main = { fg = "#000000", bg = "#BF616A", bold = true }
+select_alt = { fg = "#D8DEE9", bg = "#4C566A" }
+
+unset_main = { fg = "#000000", bg = "#BF616A", bold = true }
+unset_alt = { fg = "#D8DEE9", bg = "#4C566A" }
+
+[indicator]
+parent = { fg = "#D8DEE9", bg = "#4C566A" }
+current = { fg = "#000000", bg = "#81A1C1", bold = true }
+preview = { underline = true }
+
+# Powerline block bar matching tmux: flat edges, triangular transitions.
+[status]
+overall = { fg = "#D8DEE9", bg = "#000000" }
+sep_left = { open = "", close = "\uE0B0" }
+sep_right = { open = "\uE0B2", close = "" }
+
+perm_sep = { fg = "#4C566A" }
+perm_type = { fg = "#81A1C1" }
+perm_read = { fg = "#D8DEE9" }
+perm_write = { fg = "#EBCB8B" }
+perm_exec = { fg = "#A3BE8C" }
+
+progress_label = { fg = "#D8DEE9", bold = true }
+progress_normal = { fg = "#A3BE8C", bg = "#000000" }
+progress_error = { fg = "#000000", bg = "#BF616A" }
+
+[filetype]
+rules = [
+	# Broken links first so they never take a file type color
+	{ url = "*", is = "orphan", fg = "#BF616A", bold = true },
+	{ url = "*", is = "dummy", fg = "#BF616A", bold = true },
+	{ url = "*", is = "link", fg = "#88C0D0", italic = true },
+
+	# Directories
+	{ url = "*/", fg = "#88C0D0", bold = true },
+
+	# Images
+	{ mime = "**/image/*", fg = "#EBCB8B" },
+	# Audio and video
+	{ mime = "**/audio/*", fg = "#B48EAD" },
+	{ mime = "**/video/*", fg = "#B48EAD" },
+	# Archives
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#BF616A" },
+	# Documents
+	{ mime = "**/application/{pdf,doc,docx,odt,rtf}", fg = "#D08770" },
+
+	# Executables
+	{ url = "*", is = "exec", fg = "#A3BE8C" },
+
+	# Source code
+	{ url = "*.{c,cc,cpp,cxx,h,hpp,hh,m,mm,rs,go,py,pyi,js,jsx,mjs,cjs,ts,tsx,lua,luau,sh,bash,zsh,fish,pl,rb,php,java,kt,kts,cs,swift,zig,nix,ex,exs,erl,hs,ml,mli,clj,cljs,scala,dart}", fg = "#8FBCBB" },
+	{ url = "*.{html,htm,css,scss,sass,less,vue,svelte,astro,sql,gql,graphql}", fg = "#8FBCBB" },
+	# Config files
+	{ url = "*{rc,conf,config,cfg,ini,toml,yaml,yml,json,jsonc,json5,xml,env,desktop,service}", fg = "#81A1C1" },
+	# Plain text and docs
+	{ url = "*.{md,markdown,txt,org,rst,tex}", fg = "#E5E9F0" },
+	# Fonts
+	{ url = "*.{ttf,otf,woff,woff2}", fg = "#8FBCBB" },
+]
