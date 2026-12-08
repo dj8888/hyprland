@@ -1,13 +1,13 @@
 {
   "$schema": "https://github.com",
   "logo": {
-    "type": "small",
+    "type": "kitty",
+    "source": "~/.config/fastfetch/logo.png",
+    "width": 24,
     "padding": {
-        "top": 2,
-        "left": 2
-    },
-    "color": {
-        "1": "blue" // This uses your terminal's color4 (#81A1C1)
+        "top": 1,
+        "left": 2,
+        "right": 2
     }
   },
   "display": {
