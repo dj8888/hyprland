@@ -78,7 +78,7 @@ Install `archlinux-xdg-menu` if you use Dolphin. Optional: add the options in `p
 
 ### Theming
 - **qt6ct**, **qt5ct** (Qt theming)
-- **kvantum** (e.g. theme: [Space](https://github.com/EliverLara/Space-kde))
+- **kvantum** — upstream theme: [Space](https://github.com/EliverLara/Space-kde). This repo also ships `Kvantum/SpaceBlack/`, a self-contained pure-black variant that keeps Space's transparency; activate with `kvantummanager --set SpaceBlack` (revert: `--set Space`).
 - **nwg-look** (e.g. theme: [Orchis](https://github.com/vinceliuice/Orchis-theme)). This config uses the black variant; from the Orchis repo run:
   ```bash
   ./install.sh -t grey -c dark -s standard -l --tweaks black submenu

@@ -13,6 +13,10 @@ hypr/wallpaper_state
 !wlogout/
 !wofi/
 !kitty/
+# Kvantum: custom SpaceBlack theme (self-contained pure-black Space mod)
+!Kvantum/
+Kvantum/*
+!Kvantum/SpaceBlack/
 !tmux/
 !zsh/
 zsh/.zsh_history
