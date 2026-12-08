@@ -1,13 +1,37 @@
 #!/bin/sh
 # sxiv key-handler.
-# Ctrl+x c        copy full path(s) of the current/marked image(s)
-# Ctrl+x Ctrl+c   same (kept as an alias)
+# Ctrl+x c   copy the current image data to the clipboard (PNG when possible)
+# Ctrl+x f   copy full path(s) of the current/marked image(s)
+
+copy_image_data() {
+    first=$(sed -n '1p')
+    [ -n "$first" ] || exit 0
+    fullpath=$(readlink -f "$first") || exit 1
+    mime=$(file -b --mime-type "$fullpath")
+
+    if [ "$mime" = "image/png" ]; then
+        wl-copy --type image/png < "$fullpath"
+    elif command -v magick >/dev/null 2>&1; then
+        magick "$fullpath" png:- | wl-copy --type image/png
+    elif command -v convert >/dev/null 2>&1; then
+        convert "$fullpath" png:- | wl-copy --type image/png
+    elif command -v ffmpeg >/dev/null 2>&1; then
+        ffmpeg -loglevel error -nostdin -i "$fullpath" -frames:v 1 \
+            -f image2pipe -vcodec png - | wl-copy --type image/png
+    else
+        # No converter available: copy the original bytes with their MIME type.
+        wl-copy --type "$mime" < "$fullpath"
+    fi
+}
+
+copy_paths() {
+    tr '\n' '\0' \
+        | xargs -0 readlink -f \
+        | awk 'NR > 1 { printf "\n" } { printf "%s", $0 }' \
+        | wl-copy
+}
 
 case "$1" in
-    "c"|"C-c")
-        tr '\n' '\0' \
-            | xargs -0 readlink -f \
-            | awk 'NR > 1 { printf "\n" } { printf "%s", $0 }' \
-            | wl-copy
-        ;;
+    "c") copy_image_data ;;
+    "f") copy_paths ;;
 esac

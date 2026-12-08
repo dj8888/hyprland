@@ -105,7 +105,7 @@ Install `archlinux-xdg-menu` if you use Dolphin. Optional: add the options in `p
 - **Audio:** pipewire, pipewire-alsa, pipewire-pulse, pavucontrol (needed for sound at all), **qpwgraph** (PipeWire graph GUI for audio routing)
 - **Laptop:** thermald (thermal throttling)
 - **Browsers / apps:** google-chrome, discord, spotify, mpv
-- **Image viewer (XDG default):** sxiv — set as default for images in `mimeapps.list`; with the pacman hook and `kbuildsycoca6` at session start, Dolphin respects these defaults on Hyprland. Bundled key-handler: **`Ctrl+x` then `c`** copies the current/marked image path(s) via `wl-copy` (see [sxiv key-handler](#sxiv-key-handler))
+- **Image viewer (XDG default):** sxiv — set as default for images in `mimeapps.list`; with the pacman hook and `kbuildsycoca6` at session start, Dolphin respects these defaults on Hyprland. Bundled key-handler: `Ctrl+x c` copies image data, `Ctrl+x f` copies paths (see [sxiv key-handler](#sxiv-key-handler))
 - **Misc:** git, wget, tldr, man-pages, gdu
 - **ASUS laptops:** asusctl, rog-control-center (keybinds for these are commented out in config)
 
@@ -553,19 +553,11 @@ chmod +x ~/.local/bin/tmux-file-picker
 
 ## sxiv key-handler
 
-sxiv has no built-in copy-path action, so `Ctrl+x` plus a key is delegated to an external handler at `~/.config/sxiv/exec/key-handler` (tracked here as [`sxiv/exec/key-handler`](sxiv/exec/key-handler)).
+The tracked [`sxiv/exec/key-handler`](sxiv/exec/key-handler) runs after sxiv's `Ctrl+x` prefix:
 
 | Binding | Action |
 |---------|--------|
-| `Ctrl+x` then `c` | Copy the full path of the current image (or all marked images) |
-| `Ctrl+x` then `Ctrl+c` | Same as above (alias) |
+| `Ctrl+x` then `c` | Copy image data (converted to PNG when needed) |
+| `Ctrl+x` then `f` | Copy absolute path(s) of current/marked image(s) |
 
-Yazi copies the path with `c` then `c`. sxiv always requires its `Ctrl+x` prefix and passes only one key to the handler, so the closest equivalent is **`Ctrl+x` then `c`** (the same final key).
-
-- Mark images with `m` (thumbnail mode) to copy all marked paths. Paths are newline-separated with no trailing newline, so pasting into a terminal does not execute anything.
-- Requires **wl-clipboard** (`wl-copy`).
-- Using **nsxiv** instead? Point it at the same tracked script:
-  ```bash
-  mkdir -p ~/.config/nsxiv/exec
-  ln -sf ~/.config/sxiv/exec/key-handler ~/.config/nsxiv/exec/key-handler
-  ```
+Requires **wl-clipboard**; PNG conversion uses ImageMagick or ffmpeg. For nsxiv, symlink it to `~/.config/nsxiv/exec/key-handler`.
