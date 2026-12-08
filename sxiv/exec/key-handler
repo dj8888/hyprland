@@ -1,0 +1,13 @@
+#!/bin/sh
+# sxiv key-handler.
+# Ctrl+x c        copy full path(s) of the current/marked image(s)
+# Ctrl+x Ctrl+c   same (kept as an alias)
+
+case "$1" in
+    "c"|"C-c")
+        tr '\n' '\0' \
+            | xargs -0 readlink -f \
+            | awk 'NR > 1 { printf "\n" } { printf "%s", $0 }' \
+            | wl-copy
+        ;;
+esac

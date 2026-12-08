@@ -13,6 +13,8 @@ hypr/wallpaper_state
 !wlogout/
 !wofi/
 !kitty/
+# sxiv: external key-handler (Ctrl+x c copies image paths via wl-copy)
+!sxiv/
 # Kvantum: custom SpaceBlack theme (self-contained pure-black Space mod)
 !Kvantum/
 Kvantum/*

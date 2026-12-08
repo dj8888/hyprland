@@ -9,6 +9,7 @@
 -   [Speech-to-Text, Text-to-Speech, and Ponti (local voice AI)](#speech-to-text-text-to-speech-and-ponti-local-voice-ai)
 -   [buildPDF](#buildpdf)
 -   [tmux-file-picker](#tmux-file-picker)
+-   [sxiv key-handler](#sxiv-key-handler)
 -   [Claude Code Profiles](#claude-code-profiles)
 
 ## Installation
@@ -58,7 +59,7 @@ Install `archlinux-xdg-menu` if you use Dolphin. Optional: add the options in `p
 - **tmux**, **zsh**, **yazi**
   - **tmux-sessionizer**: `tns` (shell alias) launches it; in tmux use **`prefix + s`** to open it in a new window. (`~/.config/hypr/scripts` is on `PATH` via `zsh/.zprofile`.)
   - **tmux-file-picker**: fuzzy file/dir picker inside tmux popups. See [tmux-file-picker](#tmux-file-picker) below. Requires **fzf** and **fd**.
-- **wl-clipboard** (required by cliphist and wofi-emoji; provides `wl-copy`)
+- **wl-clipboard** (required by cliphist, wofi-emoji, and the sxiv key-handler; provides `wl-copy`)
 - **cliphist** (clipboard history; `mainMod+V`)
 - **wtype** (types selected text; required by wofi-emoji; `mainMod+.`)
 - **playerctl** (media keys: play/pause, next, prev)
@@ -104,7 +105,7 @@ Install `archlinux-xdg-menu` if you use Dolphin. Optional: add the options in `p
 - **Audio:** pipewire, pipewire-alsa, pipewire-pulse, pavucontrol (needed for sound at all), **qpwgraph** (PipeWire graph GUI for audio routing)
 - **Laptop:** thermald (thermal throttling)
 - **Browsers / apps:** google-chrome, discord, spotify, mpv
-- **Image viewer (XDG default):** sxiv — set as default for images in `mimeapps.list`; with the pacman hook and `kbuildsycoca6` at session start, Dolphin respects these defaults on Hyprland
+- **Image viewer (XDG default):** sxiv — set as default for images in `mimeapps.list`; with the pacman hook and `kbuildsycoca6` at session start, Dolphin respects these defaults on Hyprland. Bundled key-handler: **`Ctrl+x` then `c`** copies the current/marked image path(s) via `wl-copy` (see [sxiv key-handler](#sxiv-key-handler))
 - **Misc:** git, wget, tldr, man-pages, gdu
 - **ASUS laptops:** asusctl, rog-control-center (keybinds for these are commented out in config)
 
@@ -547,3 +548,24 @@ chmod +x ~/.local/bin/tmux-file-picker
 | `prefix + f` | Search all files in current directory |
 | `prefix + Ctrl+g` | Git-tracked / modified files only |
 | `prefix + Ctrl+r` | Directories only |
+
+---
+
+## sxiv key-handler
+
+sxiv has no built-in copy-path action, so `Ctrl+x` plus a key is delegated to an external handler at `~/.config/sxiv/exec/key-handler` (tracked here as [`sxiv/exec/key-handler`](sxiv/exec/key-handler)).
+
+| Binding | Action |
+|---------|--------|
+| `Ctrl+x` then `c` | Copy the full path of the current image (or all marked images) |
+| `Ctrl+x` then `Ctrl+c` | Same as above (alias) |
+
+Yazi copies the path with `c` then `c`. sxiv always requires its `Ctrl+x` prefix and passes only one key to the handler, so the closest equivalent is **`Ctrl+x` then `c`** (the same final key).
+
+- Mark images with `m` (thumbnail mode) to copy all marked paths. Paths are newline-separated with no trailing newline, so pasting into a terminal does not execute anything.
+- Requires **wl-clipboard** (`wl-copy`).
+- Using **nsxiv** instead? Point it at the same tracked script:
+  ```bash
+  mkdir -p ~/.config/nsxiv/exec
+  ln -sf ~/.config/sxiv/exec/key-handler ~/.config/nsxiv/exec/key-handler
+  ```
