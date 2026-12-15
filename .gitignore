@@ -19,6 +19,7 @@ hypr/wallpaper_state
 !Kvantum/
 Kvantum/*
 !Kvantum/SpaceBlack/
+!Kvantum/kvantum.kvconfig
 !tmux/
 !zsh/
 zsh/.zsh_history
@@ -39,5 +40,25 @@ claude/personal/*
 claude/work/*
 claude/personal/settings.json
 claude/work/settings.
+# Desktop theming: fonts + GTK/Qt settings (only the config files, not caches)
+!fontconfig/
+fontconfig/*
+!fontconfig/fonts.conf
+!gtk-3.0/
+gtk-3.0/*
+!gtk-3.0/settings.ini
+!gtk-4.0/
+gtk-4.0/*
+!gtk-4.0/settings.ini
+!qt5ct/
+qt5ct/*
+!qt5ct/qt5ct.conf
+!qt6ct/
+qt6ct/*
+!qt6ct/qt6ct.conf
+# KDE color scheme: Dolphin-only grey accent (symlinked into ~/.local/share/color-schemes)
+!color-schemes/
+color-schemes/*
+!color-schemes/BreezeDarkGrey.colors
 #submodules
 !nvim
