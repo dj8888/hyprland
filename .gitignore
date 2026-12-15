@@ -56,6 +56,7 @@ qt5ct/*
 !qt6ct/
 qt6ct/*
 !qt6ct/qt6ct.conf
+!kdeglobals
 # KDE color scheme: Dolphin-only grey accent (symlinked into ~/.local/share/color-schemes)
 !color-schemes/
 color-schemes/*

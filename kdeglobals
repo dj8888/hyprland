@@ -1,0 +1,15 @@
+[General]
+fixed=Adwaita Mono,11,-1,5,50,0,0,0,0,0
+font=Adwaita Sans,11,-1,5,50,0,0,0,0,0
+menuFont=Adwaita Sans,11,-1,5,50,0,0,0,0,0
+smallestReadableFont=Adwaita Sans,8,-1,5,50,0,0,0,0,0
+toolBarFont=Adwaita Sans,10,-1,5,50,0,0,0,0,0
+TerminalApplication=kitty
+TerminalService=kitty.desktop
+
+[Icons]
+Theme=breeze-dark
+
+[KDE]
+ColorScheme=SpaceBlack
+widgetStyle=kvantum
