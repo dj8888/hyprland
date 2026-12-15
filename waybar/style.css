@@ -58,7 +58,26 @@ window#waybar.chromium {
     margin-right: 0;
 }
 
-/* Center group: round whichever module ends up first/last, regardless of which are hidden */
+/* Center group: one pill regardless of which modules are visible.
+   Radius lives on the box because GTK :first-child still counts hidden
+   modules (media buttons hide when no player is loaded), and in Waybar 0.16
+   custom module ids sit on a label nested inside an extra box. */
+.modules-center {
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 16px;
+}
+
+.modules-center #network,
+.modules-center #clock,
+.modules-center #custom-media,
+.modules-center #custom-media-prev,
+.modules-center #custom-media-playpause,
+.modules-center #custom-media-next {
+    background-color: transparent;
+}
+
+/* Old per-module first/last rounding (broken on Waybar 0.16: hidden media
+   modules keep :first-child, and custom ids are nested one box deeper).
 .modules-center > widget:first-child > #network,
 .modules-center > widget:first-child > #clock,
 .modules-center > widget:first-child > #custom-media-prev,
@@ -78,6 +97,7 @@ window#waybar.chromium {
     border-top-right-radius: 16px;
     border-bottom-right-radius: 16px;
 }
+*/
 /* -----------------------------------------------------
  * Tooltips
  * ----------------------------------------------------- */
@@ -268,7 +288,7 @@ to {
     padding: 0 6px;
 }
 
-.modules-center > widget:first-child > #custom-media-prev {
+.modules-center > widget:first-child > box > label#custom-media-prev {
     padding-left: 14px;
 }
 
@@ -398,5 +418,11 @@ label:focus {
 
 #mpd.paused {
     background-color: #51a37a;
+}
+
+/* Battery + power unified pill */
+#group-power {
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 16px;
 }
 

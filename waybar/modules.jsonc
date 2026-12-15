@@ -122,6 +122,13 @@
     "on-click-right": "hyprlock",
     "tooltip-format": "Left: Power menu\nRight: Lock screen"
   },
+  "group/power": {
+      "orientation": "horizontal",
+      "modules": [
+          "battery",
+          "custom/exit"
+      ]
+  },
   // Taskbar
   "wlr/taskbar": {
     "format": "{icon}",
