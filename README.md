@@ -16,6 +16,8 @@
 
 > Install the required dependencies based on your system manually and clone the repo in ~/.config/
 
+Hyprland 0.57 or newer is required. The active configuration is `hypr/hyprland.lua`; `hypr/hyprland.conf` is kept only as a rollback reference and is not loaded.
+
 ### One-time setup (per install)
 
 After cloning on a new system, symlink the pacman hook so Dolphin (and other KDE apps) get the correct applications menu and MIME defaults on Hyprland:
@@ -26,6 +28,59 @@ sudo ln -sf ~/.config/pacman/hooks/arch-applications-menu.hook /etc/pacman.d/hoo
 ```
 
 Install `archlinux-xdg-menu` if you use Dolphin. Optional: add the options in `pacman/pacman.conf.snippet` to `/etc/pacman.conf`; if you need 32-bit packages (e.g. Steam, hybrid NVIDIA), enable `[multilib]` per `pacman/pacman.multilib.snippet`. See **[pacman/hooks/README.md](pacman/hooks/README.md)** for details.
+
+### Session startup
+
+Hyprland is started directly by **ly** (`ly@tty1.service`). UWSM is not used; the `uwsm start` block in `zsh/.zprofile` is commented out.
+
+### Desktop theming files
+
+These are tracked and deployed by the normal clone-into-`~/.config` flow (no extra step):
+
+| File | Purpose |
+|------|---------|
+| `fontconfig/fonts.conf` | aliases `Fira Code` → `FiraCode Nerd Font` and `FontAwesome` → `Font Awesome 7 Free` (waybar CSS) |
+| `gtk-3.0/settings.ini`, `gtk-4.0/settings.ini` | GTK font/theme/cursor (Adwaita Sans 11, Orchis-Grey-Dark, Bibata) |
+| `qt5ct/qt5ct.conf` | Qt5: `Windows` style, Noto Sans 12, Breeze Dark icons; SpaceBlack/Kvantum does not apply to Qt5 here |
+| `qt6ct/qt6ct.conf` | Qt6: `kvantum` style, Adwaita Sans/Mono 11, Breeze Dark icons |
+| `Kvantum/kvantum.kvconfig` | selects the bundled `SpaceBlack` Kvantum theme |
+| `color-schemes/BreezeDarkGrey.colors` | Dolphin-only Breeze Dark variant with a lighter grey accent (symlinked into `~/.local/share/color-schemes`) |
+
+Bundled here: the Kvantum `SpaceBlack` theme, `kvantum.kvconfig`, `BreezeDarkGrey.colors`, and the settings files above. The Orchis GTK theme, Bibata cursors, FiraCode Nerd Font, Font Awesome 7, Adwaita/Noto fonts, and Kvantum itself are separate installs. `qt6ct/qt6ct.conf` also expects `~/.config/qt6ct/colors/SpaceBlack.conf`, which is machine-local and not tracked. The `kvantum` package provides the Qt6 style plugin only; `kvantum-qt5` is not installed, so Qt5 apps use the tracked `qt5ct` `Windows` style rather than SpaceBlack.
+
+After cloning / first boot:
+
+```bash
+fc-cache -f                     # pick up the fontconfig aliases
+kbuildsycoca6 --noincremental   # KDE/Dolphin menu + MIME cache (also runs at Hyprland start)
+# KDE only scans XDG data dirs for color schemes, so link the tracked one into place:
+mkdir -p ~/.local/share/color-schemes
+ln -sf ../../../.config/color-schemes/BreezeDarkGrey.colors ~/.local/share/color-schemes/BreezeDarkGrey.colors
+```
+
+Optional: sync the GNOME/dconf side with the tracked GTK settings:
+
+```bash
+gsettings set org.gnome.desktop.interface gtk-theme 'Orchis-Grey-Dark'
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+gsettings set org.gnome.desktop.interface font-name 'Adwaita Sans 11'
+gsettings set org.gnome.desktop.interface document-font-name 'Adwaita Sans 12'
+gsettings set org.gnome.desktop.interface monospace-font-name 'Adwaita Mono 11'
+gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Original-Classic'
+gsettings set org.gnome.desktop.interface cursor-size 24
+gsettings set org.gnome.desktop.interface icon-theme 'Adwaita'
+```
+
+KDE apps (Dolphin) read their **own** config from `~/.config/kdeglobals`; it is per-machine and intentionally not tracked. Set it once:
+
+```bash
+kwriteconfig6 --file kdeglobals --group Icons --key Theme breeze-dark
+kwriteconfig6 --file kdeglobals --group KDE  --key widgetStyle kvantum
+kwriteconfig6 --file kdeglobals --group General --key font 'Adwaita Sans,11,-1,5,50,0,0,0,0,0'
+kwriteconfig6 --file kdeglobals --group General --key fixed 'Adwaita Mono,11,-1,5,50,0,0,0,0,0'
+kwriteconfig6 --file kdeglobals --group General --key menuFont 'Adwaita Sans,11,-1,5,50,0,0,0,0,0'
+kwriteconfig6 --file kdeglobals --group General --key toolBarFont 'Adwaita Sans,10,-1,5,50,0,0,0,0,0'
+```
 
 ## Dependencies
 
@@ -40,19 +95,17 @@ Install `archlinux-xdg-menu` if you use Dolphin. Optional: add the options in `p
 - **xdg-desktop-portal-hyprland** (screen sharing, file pickers)
 - **wev** (input debugging; optional)
 
-*Note: hyprnotify is not used in this config (exec-once is commented out). You can uninstall it if you use swaync for notifications.*
+*Note: hyprnotify is not used; its autostart line is commented out in `hypr/hyprland.lua`.*
 
 ### Hyprland plugins (hyprpm)
-- **hyprpm** (plugin manager; bundled with Hyprland). This config uses **hyprexpo** (workspace overview; gesture and `mainMod+TAB`). Install with:
-  ```bash
-  hyprpm add https://github.com/hyprland-community/hyprexpo
-  ```
+- **hyprpm** (separate Arch package: `pacman -S hyprpm`; plugin manager for Hyprland). `hyprpm reload` runs at session start in `hypr/hyprland.lua`.
+- **Hymission** (optional Mission Control): `hyprpm add https://github.com/gfhdhytghd/hymission` then `hyprpm enable hymission`. The config binds `Super+Tab` and a three-finger swipe up only when the plugin is loaded.
 
 ### Session / UI
 - **waybar** (bar)
-- **swaync** (notifications; gesture + `mainMod+M`)
+- **swaync** (notifications; `mainMod+X` toggles the panel, four-finger left/right gestures open/close it)
 - **swayosd** (volume/brightness on-screen display)
-- **hyprmoncfg** (terminal monitor layout configurator + auto-switching daemon; AUR: `yay -S hyprmoncfg`). Run `hyprmoncfg` to arrange monitors, scale, and workspace assignment. It writes `hypr/hyprmoncfg-monitors.lua`, which `hypr/hyprland.lua` loads at the very end (so nothing earlier overrides the applied layout; skipped if the file is missing). Don't hand-edit that generated file.
+- **hyprmoncfg** (optional AUR tool: `yay -S hyprmoncfg`) for arranging monitors interactively. This repo does not use it; no generated monitor file is tracked. `hypr/hyprland.lua` loads `hypr/hyprmoncfg-monitors.lua` only if present.
 - **wofi** (app launcher, dmenu for cliphist/emoji)
 - **wlogout** (logout menu; `mainMod+Shift+L`)
 - **kitty** (terminal)
@@ -66,8 +119,9 @@ Install `archlinux-xdg-menu` if you use Dolphin. Optional: add the options in `p
 - **ly** (display manager; optional if you start Hyprland another way)
 
 ### Wallpaper scripts
-- **mpvpaper** (live/video wallpapers)
+- **mpvpaper** (optional live/video wallpapers)
 - **jq** — lightweight CLI JSON processor. Used by `wallpaper_common.sh` to read monitor names from `hyprctl monitors -j` so mpvpaper can target each display. (Arch: `jq`)
+- Defaults are set in `hypr/scripts/wallpaper_common.sh`: static `/mnt/data/Wallpapers/ldrs01.png`, live `~/Pictures/wallpapers/fireplace.gif`. Wallpapers are not bundled; edit those variables for your system. The current mode is saved to `hypr/wallpaper_state` (ignored).
 
 ### Tooling
 - **dolphin** (file manager; `mainMod+F`)
@@ -79,15 +133,17 @@ Install `archlinux-xdg-menu` if you use Dolphin. Optional: add the options in `p
 
 ### Theming
 - **qt6ct**, **qt5ct** (Qt theming)
-- **kvantum** — upstream theme: [Space](https://github.com/EliverLara/Space-kde). This repo also ships `Kvantum/SpaceBlack/`, a self-contained pure-black variant that keeps Space's transparency; activate with `kvantummanager --set SpaceBlack` (revert: `--set Space`).
+- **kvantum** — upstream theme: [Space](https://github.com/EliverLara/Space-kde). This repo also ships `Kvantum/SpaceBlack/`, a self-contained pure-black variant that keeps Space's transparency. `Kvantum/kvantum.kvconfig` is tracked and already selects `SpaceBlack`; activate manually if needed with `kvantummanager --set SpaceBlack` (revert: `--set Space`). The `kvantum` package is Qt6-only here; install `kvantum-qt5` if Qt5 apps should also use Kvantum.
   - Only the `#16181d` surfaces and SVG fills become black; `transparent_dolphin_view`, `reduce_window_opacity=18`, and the 60% window alpha are preserved. Kitty/wofi/waybar remain the black-glass reference.
-  - `SpaceBlack.kvconfig` + `SpaceBlack.svg` are tracked; upstream `Space/` and `kvantum.kvconfig` stay ignored, so the custom theme is self-contained.
+  - `SpaceBlack.kvconfig` + `SpaceBlack.svg` and the `kvantum.kvconfig` selector are tracked; the upstream `Space/` directory stays ignored, so the custom theme is self-contained.
+  - KDE apps use a separate icon theme from GTK. Set it with `kwriteconfig6 --file kdeglobals --group Icons --key Theme breeze-dark` (details in [Desktop theming files](#desktop-theming-files)); Dolphin then uses Breeze Dark folder/file icons. Dolphin's per-app color scheme is set in `~/.config/dolphinrc` with `[UiSettings] ColorScheme=BreezeDarkGrey` (not tracked; adopt it after setting up the symlink above). Breeze folder icons are tinted from the scheme's `Selection` color, which is why the grey accent lives in `color-schemes/BreezeDarkGrey.colors`.
 - **nwg-look** (e.g. theme: [Orchis](https://github.com/vinceliuice/Orchis-theme)). This config uses the black variant; from the Orchis repo run:
   ```bash
   ./install.sh -t grey -c dark -s standard -l --tweaks black submenu
   ```
-- **bibata-cursor-theme** — cursor theme in use: **Bibata-Original-Classic** (size 24; set in `hypr/hyprland.conf` via `HYPRCURSOR_THEME` / `XCURSOR_THEME`)
+- **bibata-cursor-theme** — cursor theme in use: **Bibata-Original-Classic** (size 24; set in `hypr/hyprland.lua` via `HYPRCURSOR_THEME` / `XCURSOR_THEME`)
 - **Cursor (IDE)** — color theme: **Black Italic** ([jaakko.black](https://github.com/Jaakkko/vscode-black-theme))
+- **adwaita-fonts**, **adwaita-icon-theme** (used by the tracked GTK/Qt settings)
 - **noto-fonts**, **noto-fonts-cjk**, **noto-fonts-extra**
 - **ttf-firacode-nerd** — patched Fira Code with icon glyphs. Required by `kitty.conf` (`font_family FiraCode Nerd Font`) for powerline separators and icons (nvim-web-devicons, tmux, waybar). Plain `ttf-fira-code` alone is *not* enough — kitty falls back silently to a glyphless font if only that's installed.
   - **Known limitation — ligatures inside tmux:** FiraCode's ligatures (`->`, `-->`, `!=`, etc. rendered as single glyphs) don't shape inside tmux. tmux redraws the screen cell-by-cell, which breaks the contiguous character run kitty's shaper needs to substitute a ligature, so the raw ASCII is shown instead. This is not a missing-font or missing-glyph issue (icons and powerline separators still render fine in tmux) and there's no config fix — it's inherent to running a ligature-aware terminal through a multiplexer.
@@ -113,7 +169,9 @@ Install `archlinux-xdg-menu` if you use Dolphin. Optional: add the options in `p
 
 ## Hybrid GPU (Intel + NVIDIA PRIME)
 
-This config targets **Intel iGPU as primary** (compositor, desktop, video decode) with **NVIDIA dGPU for PRIME offload** only when requested. The dGPU stays idle (low power) until you launch apps with `prime-run`. Applicable to laptops and desktops with Intel + NVIDIA.
+> The current configuration is Intel-only and does not use NVIDIA, PRIME or CUDA. This section is retained as a reference for hybrid systems.
+
+For hybrid Intel + NVIDIA systems, run the compositor and desktop on the Intel iGPU and use the NVIDIA dGPU only through `prime-run`; the dGPU stays idle until requested. Applicable to laptops and desktops with Intel + NVIDIA.
 
 ### 1. Pacman and drivers
 
@@ -134,9 +192,9 @@ This config targets **Intel iGPU as primary** (compositor, desktop, video decode
 
 ### 3. Hyprland (compositor on Intel)
 
-The repo’s `hypr/hyprland.conf` already sets env vars so the compositor and desktop run on the Intel GPU; Vulkan apps can still offload to NVIDIA when launched with `prime-run`. **Do not** set `__NV_PRIME_RENDER_OFFLOAD=1` globally, or the dGPU will stay active.
+On a hybrid system, set these environment variables in the compositor config so the desktop runs on the Intel GPU; Vulkan apps can still offload to NVIDIA when launched with `prime-run`. **Do not** set `__NV_PRIME_RENDER_OFFLOAD=1` globally, or the dGPU will stay active.
 
-Key ideas (see `hypr/hyprland.conf`): `LIBVA_DRIVER_NAME=iHD`, `GBM_BACKEND=intel-drm`, `WLR_DRM_DEVICES` pointing at the Intel DRM device (e.g. `/dev/dri/card0` or `card2` — check with `ls /dev/dri/` and pick the Intel card), and `__VK_LAYER_NV_optimus=NVIDIA_only` for offload.
+Key variables: `LIBVA_DRIVER_NAME=iHD`, `GBM_BACKEND=intel-drm`, `WLR_DRM_DEVICES` set to the Intel DRM device (check `ls /dev/dri/`), and optionally `__VK_LAYER_NV_optimus=NVIDIA_only` for offload.
 
 ### 4. Verify
 
@@ -173,9 +231,11 @@ Examples: `prime-run steam`, `prime-run rpcs3`, `prime-run blender`.
 
 Lightweight, fully local voice stack for Hyprland: dictation (faster-whisper) → Kokoro TTS, plus **Ponti**, a voice-driven LLM assistant on top of `ollama` (gemma3:4b). Scripts live in `hypr/scripts/`.
 
+> The AI stack and `ydotoold` are not installed on the current machine; the related keybindings and autostart entry are commented out in `hypr/hyprland.lua`.
+
 The dGPU stays in low-power idle until a script needs it. `faster-whisper-server` and `ollama serve` are **lazy-loaded** on demand (with `prime-run`) and unloaded once the action completes — see [Lazy loading & dGPU power](#lazy-loading--dgpu-power) below.
 
-### Keybindings
+### Keybindings (when enabled)
 
 | Key | Script | Description |
 |-----|--------|-------------|
@@ -184,7 +244,7 @@ The dGPU stays in low-power idle until a script needs it. `faster-whisper-server
 | `Super+A` | `ponti-ai-local.sh oneshot` | **Ponti — one-shot.** Voice question, single answer, no memory. Toggle: 1st press records, 2nd press transcribes → asks gemma3:4b → speaks reply, then unloads ollama + whisper. |
 | `Super+Shift+A` | `ponti-ai-local.sh chat` | **Ponti — conversation.** Same toggle, but keeps chat history at `~/.local/state/ponti/conversation.json`. Auto-resets after 10 min idle. Say "bye ponti" / "end conversation" / "goodbye" to end and unload. |
 | `Super+Ctrl+A` | `ponti-end.sh` | **Stop Ponti** manually — clear conversation, unload ollama + whisper. |
-| `Super+X` | `swaync-client -t` | Toggle the notification panel. (Moved from `Super+A` to free that key for Ponti.) |
+| `Super+X` | `swaync-client -t` | Toggle the notification panel. |
 
 ### Ponti modes & conversation state
 
@@ -245,7 +305,7 @@ Tweak the `structure` variable in `ponti-ai-local.sh:system_context()` to add/re
 
 ### Lazy loading & dGPU power (AC-aware)
 
-This config targets Intel iGPU for the compositor and offloads only AI workloads to NVIDIA via `prime-run`. To keep the dGPU in low-power idle whenever possible:
+On a hybrid Intel + NVIDIA system, the AI scripts offload to NVIDIA via `prime-run`. To keep the dGPU in low-power idle whenever possible:
 
 | Service | When it starts | When it stops |
 |---------|---------------|---------------|
@@ -349,11 +409,11 @@ Both `settings.yml` and `searxng.service` are tracked in this repo at `searxng/s
    sudo udevadm control --reload-rules && sudo udevadm trigger
    ```
 
-   Then start the daemon (add to Hyprland autostart):
+   Start the daemon manually, or uncomment its autostart line in `hypr/hyprland.lua` (currently disabled because the AI stack is not installed):
    ```bash
    ydotoold &
-   # or in hyprland.conf:
-   # exec-once = ydotoold
+   # hypr/hyprland.lua:
+   -- hl.exec_cmd("ydotoold")
    ```
 
 3. **Kokoro TTS**
