@@ -1,3 +1,6 @@
 [submodule "nvim"]
 	path = nvim
 	url = git@github-personal:dj8888/.config-nvim.git
+[submodule "quickshell"]
+	path = quickshell
+	url = ./quickshell

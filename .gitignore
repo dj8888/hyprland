@@ -63,3 +63,4 @@ color-schemes/*
 !color-schemes/BreezeDarkGrey.colors
 #submodules
 !nvim
+!quickshell
