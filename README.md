@@ -144,7 +144,7 @@ kwriteconfig6 --file kdeglobals --group General --key toolBarFont 'Adwaita Sans,
 - **bibata-cursor-theme** — cursor theme in use: **Bibata-Original-Classic** (size 24; set in `hypr/hyprland.lua` via `HYPRCURSOR_THEME` / `XCURSOR_THEME`)
 - **Cursor (IDE)** — color theme: **Black Italic** ([jaakko.black](https://github.com/Jaakkko/vscode-black-theme))
 - **adwaita-fonts**, **adwaita-icon-theme** (used by the tracked GTK/Qt settings)
-- **noto-fonts**, **noto-fonts-cjk**, **noto-fonts-extra**
+- **noto-fonts**, **noto-fonts-cjk**, **noto-fonts-extra**, **noto-fonts-emoji** — the emoji package is separate; without it emoji fall back to Font Awesome's monochrome glyphs
 - **ttf-firacode-nerd** — patched Fira Code with icon glyphs. Required by `kitty.conf` (`font_family FiraCode Nerd Font`) for powerline separators and icons (nvim-web-devicons, tmux, waybar). Plain `ttf-fira-code` alone is *not* enough — kitty falls back silently to a glyphless font if only that's installed.
   - **Known limitation — ligatures inside tmux:** FiraCode's ligatures (`->`, `-->`, `!=`, etc. rendered as single glyphs) don't shape inside tmux. tmux redraws the screen cell-by-cell, which breaks the contiguous character run kitty's shaper needs to substitute a ligature, so the raw ASCII is shown instead. This is not a missing-font or missing-glyph issue (icons and powerline separators still render fine in tmux) and there's no config fix — it's inherent to running a ligature-aware terminal through a multiplexer.
 - **otf-font-awesome**
