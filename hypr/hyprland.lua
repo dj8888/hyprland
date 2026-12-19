@@ -26,41 +26,39 @@ hl.monitor({ output = "eDP-1", mode = "1920x1200@60.0", position = "0x0", scale 
 ------------------
 
 for i = 1, 5 do
-    hl.workspace_rule({ workspace = tostring(i), monitor = "eDP-1", persistent = true })
+	hl.workspace_rule({ workspace = tostring(i), monitor = "eDP-1", persistent = true })
 end
 
 for i = 6, 10 do
-    hl.workspace_rule({ workspace = tostring(i), monitor = "HDMI-A-1" })
+	hl.workspace_rule({ workspace = tostring(i), monitor = "HDMI-A-1" })
 end
 
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
 
-local terminal    = "kitty"
+local terminal = "kitty"
 local fileManager = "dolphin"
-local menu        = "wofi -i --show drun"
+local menu = "qs ipc call center toggle applications"
 
 -------------------
 ---- AUTOSTART ----
 -------------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("~/.config/hypr/scripts/defaultwallpaper.sh")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("swaync")
-    hl.exec_cmd("hyprpm reload") -- load hyprpr plugin configured
-    hl.exec_cmd("hypridle")
-    -- hl.exec_cmd("hyprnotify")
-    hl.exec_cmd("wl-paste --type text --watch cliphist store")
-    hl.exec_cmd("wl-paste --type image --watch cliphist store")
-    hl.exec_cmd("swayosd-server")
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    -- Keep Dolphin/KDE applications menu + MIME cache in sync (pacman/hooks README)
-    hl.exec_cmd("kbuildsycoca6 --noincremental")
-    -- hl.exec_cmd("ydotoold") -- AI/STT typing stack not installed
-    -- faster-whisper-server is lazy-loaded by stt/ponti scripts (~/.config/hypr/scripts/ai-services.sh)
-    -- hl.exec_cmd("asusctl aura static -c 22fd3d")
+	hl.exec_cmd("~/.config/hypr/scripts/defaultwallpaper.sh")
+	hl.exec_cmd("qs --daemonize --no-duplicate")
+	hl.exec_cmd("hyprpm reload") -- load hyprpr plugin configured
+	hl.exec_cmd("hypridle")
+	-- hl.exec_cmd("hyprnotify")
+	hl.exec_cmd("wl-paste --type text --watch cliphist store")
+	hl.exec_cmd("wl-paste --type image --watch cliphist store")
+	hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+	-- Keep Dolphin/KDE applications menu + MIME cache in sync (pacman/hooks README)
+	hl.exec_cmd("kbuildsycoca6 --noincremental")
+	-- hl.exec_cmd("ydotoold") -- AI/STT typing stack not installed
+	-- faster-whisper-server is lazy-loaded by stt/ponti scripts (~/.config/hypr/scripts/ai-services.sh)
+	-- hl.exec_cmd("asusctl aura static -c 22fd3d")
 end)
 
 -------------------------------
@@ -103,48 +101,48 @@ hl.env("WLR_DRM_DEVICES", "/dev/dri/card1")
 -----------------------
 
 hl.config({
-    general = {
-        gaps_in          = 2,
-        gaps_out         = 4, -- 20
+	general = {
+		gaps_in = 2,
+		gaps_out = 4, -- 20
 
-        border_size      = 2,
+		border_size = 2,
 
-        col              = {
-            -- active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-            active_border   = "rgba(000000ff)",
-            inactive_border = "rgba(595959aa)",
-        },
+		col = {
+			-- active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
+			active_border = "rgba(000000ff)",
+			inactive_border = "rgba(595959aa)",
+		},
 
-        resize_on_border = false,
-        allow_tearing    = false,
+		resize_on_border = false,
+		allow_tearing = false,
 
-        layout           = "dwindle",
-    },
+		layout = "dwindle",
+	},
 
-    decoration = {
-        rounding         = 10,
+	decoration = {
+		rounding = 10,
 
-        active_opacity   = 1.0,
-        inactive_opacity = 0.82,
+		active_opacity = 1.0,
+		inactive_opacity = 0.82,
 
-        shadow           = {
-            enabled = false,
-            -- range        = 4,
-            -- render_power = 3,
-            -- color        = "rgba(1a1a1aee)",
-        },
+		shadow = {
+			enabled = false,
+			-- range        = 4,
+			-- render_power = 3,
+			-- color        = "rgba(1a1a1aee)",
+		},
 
-        blur             = {
-            enabled  = true,
-            size     = 2,
-            passes   = 1,
-            vibrancy = 0.1696,
-        },
-    },
+		blur = {
+			enabled = true,
+			size = 2,
+			passes = 1,
+			vibrancy = 0.1696,
+		},
+	},
 
-    animations = {
-        enabled = true,
-    },
+	animations = {
+		enabled = true,
+	},
 })
 
 hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
@@ -171,26 +169,26 @@ hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "al
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear" })
 
 hl.config({
-    dwindle = {
-        preserve_split = true, -- You probably want this
-        -- pseudotile is no longer a dwindle option (Hyprland 0.55); pseudotiling is toggled
-        -- via the `pseudo` dispatcher (mainMod + P below)
-    },
+	dwindle = {
+		preserve_split = true, -- You probably want this
+		-- pseudotile is no longer a dwindle option (Hyprland 0.55); pseudotiling is toggled
+		-- via the `pseudo` dispatcher (mainMod + P below)
+	},
 
-    master = {
-        new_status = "master",
-    },
+	master = {
+		new_status = "master",
+	},
 
-    misc = {
-        force_default_wallpaper  = -1, -- Set to 0 or 1 to disable the anime mascot wallpapers
-        disable_hyprland_logo    = true,
-        disable_splash_rendering = true,
-    },
+	misc = {
+		force_default_wallpaper = -1, -- Set to 0 or 1 to disable the anime mascot wallpapers
+		disable_hyprland_logo = true,
+		disable_splash_rendering = true,
+	},
 
-    -- vfr moved from misc to debug in Hyprland 0.55 (default is already true)
-    debug = {
-        vfr = true, -- variable frame rendering; only rerender on change, saves cpu cycles on laptops
-    },
+	-- vfr moved from misc to debug in Hyprland 0.55 (default is already true)
+	debug = {
+		vfr = true, -- variable frame rendering; only rerender on change, saves cpu cycles on laptops
+	},
 })
 
 ---------------
@@ -198,28 +196,28 @@ hl.config({
 ---------------
 
 hl.config({
-    input = {
-        kb_layout    = "us",
-        kb_variant   = "",
-        kb_model     = "",
-        kb_options   = "",
-        kb_rules     = "",
+	input = {
+		kb_layout = "us",
+		kb_variant = "",
+		kb_model = "",
+		kb_options = "",
+		kb_rules = "",
 
-        follow_mouse = 1,
+		follow_mouse = 1,
 
-        sensitivity  = 0.5, -- -1.0 - 1.0, 0 means no modification.
+		sensitivity = 0.5, -- -1.0 - 1.0, 0 means no modification.
 
-        touchpad     = {
-            natural_scroll       = true,
-            tap_to_click         = true,
-            -- drag_lock         = true,
-            disable_while_typing = true,
-        },
-    },
+		touchpad = {
+			natural_scroll = true,
+			tap_to_click = true,
+			-- drag_lock         = true,
+			disable_while_typing = true,
+		},
+	},
 
-    gestures = {
-        workspace_swipe_cancel_ratio = 0.15,
-    },
+	gestures = {
+		workspace_swipe_cancel_ratio = 0.15,
+	},
 })
 
 -- Built-in 1:1 workspace swiping (v0.51.0+)
@@ -233,38 +231,38 @@ hl.gesture({ fingers = 3, direction = "up", action = function()
 end })
 ]]
 hl.gesture({
-    fingers = 3,
-    direction = "down",
-    action = function()
-        hl.dispatch(hl.dsp.workspace.toggle_special("magic"))
-    end
+	fingers = 3,
+	direction = "down",
+	action = function()
+		hl.dispatch(hl.dsp.workspace.toggle_special("magic"))
+	end,
 })
 hl.gesture({
-    fingers = 4,
-    direction = "left",
-    action = function()
-        hl.dispatch(hl.dsp.exec_cmd("swaync-client -op"))
-    end
+	fingers = 4,
+	direction = "left",
+	action = function()
+		hl.dispatch(hl.dsp.exec_cmd("qs ipc call notifications open"))
+	end,
 })
 hl.gesture({
-    fingers = 4,
-    direction = "right",
-    action = function()
-        hl.dispatch(hl.dsp.exec_cmd("swaync-client -cp"))
-    end
+	fingers = 4,
+	direction = "right",
+	action = function()
+		hl.dispatch(hl.dsp.exec_cmd("qs ipc call notifications close"))
+	end,
 })
 
 -- Per-device config
 -- External trackball
 hl.device({
-    name = "tpps/2-elan-trackpoint",
-    sensitivity = -0.25,
+	name = "tpps/2-elan-trackpoint",
+	sensitivity = -0.25,
 })
 
 -- Built-in touchpad
 hl.device({
-    name = "syna8008:00-06cb:ce58-touchpad",
-    sensitivity = 0.7,
+	name = "syna8008:00-06cb:ce58-touchpad",
+	sensitivity = 0.7,
 })
 
 -----------------
@@ -273,12 +271,12 @@ hl.device({
 
 -- Hymission: three-finger swipe up for Mission Control
 if hl.plugin and hl.plugin.hymission then
-    hl.plugin.hymission.gesture({
-        fingers = 3,
-        direction = "vertical",
-        action = "toggle",
-        args = "forceall",
-    })
+	hl.plugin.hymission.gesture({
+		fingers = 3,
+		direction = "vertical",
+		action = "toggle",
+		args = "forceall",
+	})
 end
 
 ---------------------
@@ -299,11 +297,18 @@ hl.bind(mainMod .. " + SHIFT + I", hl.dsp.layout("swapsplit"))
 
 -- extra additions:
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("google-chrome-stable"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("qs ipc call center toggle overview"))
 -- Hymission: Mission Control (Super + Tab)
 if hl.plugin and hl.plugin.hymission then
-    hl.bind(mainMod .. " + TAB", hl.plugin.hymission.toggle)
+	hl.bind(mainMod .. " + TAB", hl.plugin.hymission.toggle)
 end
-hl.bind("ALT + TAB", hl.dsp.exec_cmd("~/.config/hypr/scripts/window-switcher.sh"))
+-- hl.bind("ALT + TAB", function()
+-- 	hl.dispatch(hl.dsp.window.cycle_next())
+-- end)
+--
+-- hl.bind("ALT + SHIFT + TAB", function()
+-- 	hl.dispatch(hl.dsp.window.cycle_next({ next = false }))
+-- end)
 
 -- Move focus with mainMod + hjkl
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
@@ -314,9 +319,9 @@ hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
-    local key = i % 10 -- 10 maps to key 0
-    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+	local key = i % 10 -- 10 maps to key 0
+	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Special workspace (scratchpad)
@@ -332,17 +337,44 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume raise"),
-    { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("swayosd-client --output-volume lower"),
-    { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"),
-    { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-    { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("swayosd-client --brightness raise"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("swayosd-client --brightness lower"),
-    { locked = true, repeating = true })
+hl.bind(
+	"XF86AudioRaiseVolume",
+	hl.dsp.exec_cmd("qs ipc call center adjustVolume 0.05"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86AudioLowerVolume",
+	hl.dsp.exec_cmd("qs ipc call center adjustVolume -0.05"),
+	{ locked = true, repeating = true }
+)
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("qs ipc call center toggleVolumeMute"), { locked = true, repeating = true })
+hl.bind(
+	"XF86AudioMicMute",
+	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86MonBrightnessUp",
+	hl.dsp.exec_cmd("qs ipc call center adjustBrightness 0.05"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86MonBrightnessDown",
+	hl.dsp.exec_cmd("qs ipc call center adjustBrightness -0.05"),
+	{ locked = true, repeating = true }
+)
+-- ThinkPad tpacpi::kbd_backlight is present (0..2); brightnessctl steps it
+-- by one hardware level and Quickshell observes the resulting sysfs event.
+hl.bind(
+	"XF86KbdBrightnessUp",
+	hl.dsp.exec_cmd("qs ipc call center adjustKeyboardBrightness 1"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86KbdBrightnessDown",
+	hl.dsp.exec_cmd("qs ipc call center adjustKeyboardBrightness -1"),
+	{ locked = true, repeating = true }
+)
 
 -- Requires playerctl
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
@@ -352,17 +384,19 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 
 ---- Custom keybindings ----
 
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("~/.config/waybar/restart.sh"))
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaperpicker.sh"))
-hl.bind(mainMod .. " + Period", hl.dsp.exec_cmd("~/.config/hypr/scripts/wofi-emoji"))
-hl.bind(mainMod .. " + SHIFT + E",
-    hl.dsp.exec_cmd("kitty --title notetaker_window -e ~/.config/hypr/scripts/notetaker.sh"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("qs kill; sleep 0.3; qs --daemonize --no-duplicate"))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("qs ipc call center toggle wallpapers"))
+hl.bind(mainMod .. " + Period", hl.dsp.exec_cmd("qs ipc call center toggle emoji"))
+hl.bind(
+	mainMod .. " + SHIFT + E",
+	hl.dsp.exec_cmd("kitty --title notetaker_window -e ~/.config/hypr/scripts/notetaker.sh")
+)
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("ls -r ~/Documents/notes/pdf/*.pdf | head -n1 | xargs zathura"))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.fullscreen({ mode = "fullscreen" })) -- fullscreen
-hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized" }))          -- maximise
+hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized" })) -- maximise
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("~/.config/hypr/scripts/togglelivewall.sh"))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | wofi --dmenu | cliphist decode | wl-copy"))
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("swaync-client -t"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs ipc call center toggle clipboard"))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("qs ipc call notifications toggle"))
 
 -- TTS / STT
 -- AI voice stack (ollama/kokoro/faster-whisper/ydotool) not installed on this machine.
@@ -375,15 +409,13 @@ hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("swaync-client -t"))
 -- hl.bind(mainMod .. " + CTRL + A",  hl.dsp.exec_cmd("~/.config/hypr/scripts/ponti-end.sh"))
 
 -- hyprlock
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("wlogout"))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("qs ipc call right toggle power"))
 
 -- hyprshot
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("hyprshot -z -m region --clipboard-only"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("hyprshot -z -m region -o ~/Pictures/screenshots"))
 
 -- asusctl for laptop
--- hl.bind("XF86KbdBrightnessUp",   hl.dsp.exec_cmd("asusctl -n"), { locked = true, repeating = true })
--- hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd("asusctl -p"), { locked = true, repeating = true })
 -- hl.bind("XF86Launch1",           hl.dsp.exec_cmd("rog-control-center"), { locked = true, repeating = true })
 -- hl.bind("XF86Launch4",           hl.dsp.exec_cmd("~/.config/hypr/scripts/profile_control.sh"), { locked = true, repeating = true })
 
@@ -393,137 +425,139 @@ hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("hyprshot -z -m region -o ~/P
 
 -- Suppress maximize requests
 hl.window_rule({
-    name           = "suppress-maximize-events",
-    match          = { class = ".*" },
-    suppress_event = "maximize",
+	name = "suppress-maximize-events",
+	match = { class = ".*" },
+	suppress_event = "maximize",
 })
 
 -- Fix XWayland dragging
 hl.window_rule({
-    name     = "fix-xwayland-drags",
-    match    = {
-        class      = "^$",
-        title      = "^$",
-        xwayland   = true,
-        float      = true,
-        fullscreen = false,
-        pin        = false,
-    },
-    no_focus = true,
+	name = "fix-xwayland-drags",
+	match = {
+		class = "^$",
+		title = "^$",
+		xwayland = true,
+		float = true,
+		fullscreen = false,
+		pin = false,
+	},
+	no_focus = true,
 })
 
 -- Floating window size (4k): 720x480
 
 -- Notetaker (kitty --title notetaker_window)
 hl.window_rule({
-    name  = "float-notetaker",
-    match = { initial_title = "notetaker_window" },
-    float = true,
-    size  = "960 540",
+	name = "float-notetaker",
+	match = { initial_title = "notetaker_window" },
+	float = true,
+	size = "960 540",
 })
 
 -- Note preview only (zathura when opened from ~/Documents/notes/pdf/ - Super+Shift+E)
 hl.window_rule({
-    name  = "float-note-preview",
-    match = { class = [[(zathura|Zathura|org\.pwmt\.zathura)]], title = [[(.*notes/pdf.*)]] },
-    float = true,
-    size  = "960 540",
+	name = "float-note-preview",
+	match = { class = [[(zathura|Zathura|org\.pwmt\.zathura)]], title = [[(.*notes/pdf.*)]] },
+	float = true,
+	size = "960 540",
 })
 
 -- Dolphin
 hl.window_rule({
-    name  = "float-dolphin",
-    match = { class = [[(dolphin|org\.kde\.dolphin)]] },
-    float = true,
-    size  = "960 720",
+	name = "float-dolphin",
+	match = { class = [[(dolphin|org\.kde\.dolphin)]] },
+	float = true,
+	size = "960 720",
 })
 
 -- File pickers (Nautilus, GTK Open/Save)
 hl.window_rule({
-    name  = "float-file-pickers",
-    match = { class = [[(nautilus|org\.gnome\.Nautilus|xdg-desktop-portal-gtk)]] },
-    float = true,
-    size  = "960 540",
+	name = "float-file-pickers",
+	match = { class = [[(nautilus|org\.gnome\.Nautilus|xdg-desktop-portal-gtk)]] },
+	float = true,
+	size = "960 540",
 })
 hl.window_rule({
-    name  = "float-file-dialogs",
-    match = { title = [[(Open File|Save File|Choose File|Select File|File Upload|All Files)]] },
-    float = true,
-    size  = "960 540",
+	name = "float-file-dialogs",
+	match = { title = [[(Open File|Save File|Choose File|Select File|File Upload|All Files)]] },
+	float = true,
+	size = "960 540",
 })
 
 -- sxiv
 hl.window_rule({
-    name  = "float-sxiv",
-    match = { class = "[sS]xiv" },
-    float = true,
-    size  = "960 720",
+	name = "float-sxiv",
+	match = { class = "[sS]xiv" },
+	float = true,
+	size = "960 720",
 })
 
 -- Network Manager
 hl.window_rule({
-    name  = "float-nm-connection-editor",
-    match = { class = "[nN]m-connection-editor" },
-    float = true,
-    size  = "960 540",
+	name = "float-nm-connection-editor",
+	match = { class = "[nN]m-connection-editor" },
+	float = true,
+	size = "960 540",
 })
 hl.window_rule({
-    name  = "float-network-connections",
-    match = { title = [[(Network Connections|nmtui)]] },
-    float = true,
-    size  = "960 540",
+	name = "float-network-connections",
+	match = { title = [[(Network Connections|nmtui)]] },
+	float = true,
+	size = "960 540",
 })
 
 -- Pavucontrol
 hl.window_rule({
-    name  = "float-pavucontrol",
-    match = { class = [[([pP]avucontrol|org\.pulseaudio\.pavucontrol)]] },
-    float = true,
-    size  = "960 540",
+	name = "float-pavucontrol",
+	match = { class = [[([pP]avucontrol|org\.pulseaudio\.pavucontrol)]] },
+	float = true,
+	size = "960 540",
 })
 
 -- Bluetooth (Blueman)
 hl.window_rule({
-    name  = "float-blueman",
-    match = { class = "[bB]lueman-manager" },
-    float = true,
-    size  = "960 540",
+	name = "float-blueman",
+	match = { class = "[bB]lueman-manager" },
+	float = true,
+	size = "960 540",
 })
 hl.window_rule({
-    name  = "float-bluetooth-dialog",
-    match = { title = "(Bluetooth)" },
-    float = true,
-    size  = "960 540",
+	name = "float-bluetooth-dialog",
+	match = { title = "(Bluetooth)" },
+	float = true,
+	size = "960 540",
 })
 
 -- qpwgraph (PipeWire graph)
 hl.window_rule({
-    name  = "float-qpwgraph",
-    match = { class = [[(qpwgraph|org\.rncbc\.qpwgraph)]] },
-    float = true,
-    size  = "960 720",
+	name = "float-qpwgraph",
+	match = { class = [[(qpwgraph|org\.rncbc\.qpwgraph)]] },
+	float = true,
+	size = "960 720",
 })
 
 -- gnome calculator
 hl.window_rule({
-    name  = "float-calculator",
-    match = { class = [[(Calculator|org\.gnome\.Calculator)]] },
-    float = true,
-    size  = "480 720",
+	name = "float-calculator",
+	match = { class = [[(Calculator|org\.gnome\.Calculator)]] },
+	float = true,
+	size = "480 720",
 })
 
 -- mpv
 hl.window_rule({
-    name  = "float-mpv",
-    match = { class = "(mpv)" },
-    float = true,
-    size  = "960 540",
+	name = "float-mpv",
+	match = { class = "(mpv)" },
+	float = true,
+	size = "960 540",
 })
 
 -- Added by hyprmoncfg: its generated monitor rules load last, so nothing before this can override the applied layout.
 do
-    local path = (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/hypr/hyprmoncfg-monitors.lua"; local file =
-        io.open(path, "r"); if file then
-        file:close(); dofile(path)
-    end
+	local path = (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/hypr/hyprmoncfg-monitors.lua"
+	local file = io.open(path, "r")
+	if file then
+		file:close()
+		dofile(path)
+	end
 end
