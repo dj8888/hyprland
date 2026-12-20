@@ -148,6 +148,7 @@ kwriteconfig6 --file kdeglobals --group General --key toolBarFont 'Adwaita Sans,
 - **cliphist** (clipboard-history backend, populated by `wl-paste` watchers; `mainMod+V` opens the Quickshell clipboard picker)
 - **wtype** (types selected text; required by the Quickshell emoji picker; `Super+.`)
 - **playerctl** (media keys: play/pause, next, prev)
+- **mpv-mpris** — MPV addon that exposes playback controls through the MPRIS/D-Bus interface, letting `playerctl` and desktop media controls interact with MPV. MPV remains the actual media player (listed under [Optional / extra](#optional--extra)); mpv-mpris is only the desktop-media integration addon. Arch package: `mpv-mpris`; `sudo pacman -S mpv-mpris`. Upstream: https://github.com/hoyon/mpv-mpris
 - **ly** (display manager; optional if you start Hyprland another way)
 
 ### Wallpaper scripts
