@@ -17,7 +17,7 @@
 
 > Install the required dependencies based on your system manually and clone the repo in ~/.config/
 
-Hyprland 0.57 or newer is required. The active configuration is `hypr/hyprland.lua`; `hypr/hyprland.conf` is kept only as a rollback reference and is not loaded.
+This configuration uses Hyprland's Lua configuration format (`hyprland.lua`). Hyprland 0.57 or newer is required; support for the legacy `.conf` configuration format was removed upstream in version 0.57.
 
 ### One-time setup (per install)
 
@@ -142,10 +142,10 @@ kwriteconfig6 --file kdeglobals --group General --key toolBarFont 'Adwaita Sans,
 - **hyprmoncfg** (optional AUR tool: `yay -S hyprmoncfg`) for arranging monitors interactively. This repo does not use it; no generated monitor file is tracked. `hypr/hyprland.lua` loads `hypr/hyprmoncfg-monitors.lua` only if present.
 - **kitty** (terminal)
 - **tmux**, **zsh**, **yazi**
-  - **tmux-sessionizer**: `tns` (shell alias) launches it; in tmux use **`prefix + s`** to open it in a new window. (`~/.config/hypr/scripts` is on `PATH` via `zsh/.zprofile`.)
+  - **tmux-sessionizer** (external, must be installed separately; not provided by this repo): `tns` (shell alias) launches it; in tmux use **`prefix + s`** to open it in a new window. Upstream: https://github.com/ThePrimeagen/tmux-sessionizer (relies on tmux and fzf). (`~/.config/hypr/scripts` is on `PATH` via `zsh/.zprofile`.)
   - **tmux-file-picker**: fuzzy file/dir picker inside tmux popups. See [tmux-file-picker](#tmux-file-picker) below. Requires **fzf** and **fd**.
 - **wl-clipboard** (required by cliphist, the Quickshell emoji picker (`wl-copy`), and the sxiv key-handler; provides `wl-copy`)
-- **cliphist** (clipboard history; `mainMod+V`)
+- **cliphist** (clipboard-history backend, populated by `wl-paste` watchers; `mainMod+V` opens the Quickshell clipboard picker)
 - **wtype** (types selected text; required by the Quickshell emoji picker; `Super+.`)
 - **playerctl** (media keys: play/pause, next, prev)
 - **ly** (display manager; optional if you start Hyprland another way)
@@ -190,7 +190,7 @@ kwriteconfig6 --file kdeglobals --group General --key toolBarFont 'Adwaita Sans,
 - **Bluetooth:** blueman, bluez, bluez-utils
 - **Monitors / tuning:** btop, htop, nvtop, powertop
 - **Network:** networkmanager, network-manager-applet, iwd (nm-applet is commented in config but useful for tray)
-- **Audio:** pipewire, pipewire-alsa, pipewire-pulse, pavucontrol (needed for sound at all), **qpwgraph** (PipeWire graph GUI for audio routing)
+- **Audio:** pipewire, pipewire-alsa, pipewire-pulse, pavucontrol (optional GUI for audio volume control and device/routing management), **qpwgraph** (PipeWire graph GUI for audio routing)
 - **Laptop:** thermald (thermal throttling)
 - **Browsers / apps:** google-chrome, discord, spotify, mpv
 - **Image viewer (XDG default):** sxiv — set as default for images in `mimeapps.list`; with the pacman hook and `kbuildsycoca6` at session start, Dolphin respects these defaults on Hyprland. Bundled key-handler: `Ctrl+x c` copies image data, `Ctrl+x f` copies paths (see [sxiv key-handler](#sxiv-key-handler))
@@ -340,13 +340,11 @@ On a hybrid Intel + NVIDIA system, the AI scripts offload to NVIDIA via `prime-r
 
 | Service | When it starts | When it stops |
 |---------|---------------|---------------|
-| `faster-whisper-server` (~1.3 GiB VRAM) | When STT or Ponti is triggered, in parallel with recording so it warms up while you talk. | After transcription if on battery. **On AC, stays warm** (set `STT_KEEP_WHISPER=1` to force-keep on battery). |
-| `ollama serve` (~2.4 GiB VRAM for gemma3:4b) | When Ponti is triggered. | After replying in oneshot mode if on battery. **On AC, stays warm**. In chat mode always stays loaded until farewell or `Super+Ctrl+A`. |
-| `kokoro-tts` (~310 MiB VRAM via ORT-CUDA) | Per-invocation under `prime-run`. | Exits with the script. |
+| `faster-whisper-server` | When STT or Ponti is triggered, in parallel with recording so it warms up while you talk. | After transcription if on battery. **On AC, stays warm** (set `STT_KEEP_WHISPER=1` to force-keep on battery). |
+| `ollama serve` | When Ponti is triggered. | After replying in oneshot mode if on battery. **On AC, stays warm**. In chat mode always stays loaded until farewell or `Super+Ctrl+A`. |
+| `kokoro-tts` | Per-invocation under `prime-run`. | Exits with the script. |
 
 `ai-services.sh::on_ac()` reads `/sys/class/power_supply/A*/online`; in `ponti-ai-local.sh` every `stop_*` call is wrapped as `maybe_stop_*` which short-circuits when plugged in. `ponti-end.sh` always force-stops regardless of AC (manual override).
-
-**VRAM headroom note (NVIDIA T1200, 4 GiB):** whisper-medium + gemma3:4b together use ~3.7 GiB. That works, but there's only ~390 MiB free, so heavier models will OOM. The script always stops whisper before the LLM step to make room. Kokoro on GPU adds ~310 MiB during TTS, after whisper is gone — comfortable.
 
 ### Kokoro TTS on the dGPU
 
