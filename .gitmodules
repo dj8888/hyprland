@@ -3,4 +3,4 @@
 	url = git@github-personal:dj8888/.config-nvim.git
 [submodule "quickshell"]
 	path = quickshell
-	url = ./quickshell
+	url = https://github.com/dj8888/quickshell.git
