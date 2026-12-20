@@ -408,7 +408,7 @@ hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("qs ipc call notifications toggle"))
 -- hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/ponti-ai-local.sh chat"))
 -- hl.bind(mainMod .. " + CTRL + A",  hl.dsp.exec_cmd("~/.config/hypr/scripts/ponti-end.sh"))
 
--- hyprlock
+-- power / session menu (Quickshell lockscreen)
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("qs ipc call right toggle power"))
 
 -- hyprshot

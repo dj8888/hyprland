@@ -7,11 +7,6 @@
 !hypr/
 hypr/previous_wallpaper
 hypr/wallpaper_state
-!waybar/
-!swaync/
-!swayosd/
-!wlogout/
-!wofi/
 !kitty/
 # sxiv: external key-handler (Ctrl+x c copies image paths via wl-copy)
 !sxiv/

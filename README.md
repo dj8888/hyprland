@@ -4,6 +4,7 @@
 
 -   [Installation](#installation)
 -   [One-time setup (per install)](#one-time-setup-per-install)
+-   [Quickshell (desktop shell)](#quickshell-desktop-shell)
 -   [Dependencies](#dependencies)
 -   [Hybrid GPU (Intel + NVIDIA PRIME)](#hybrid-gpu-intel--nvidia-prime)
 -   [Speech-to-Text, Text-to-Speech, and Ponti (local voice AI)](#speech-to-text-text-to-speech-and-ponti-local-voice-ai)
@@ -33,13 +34,49 @@ Install `archlinux-xdg-menu` if you use Dolphin. Optional: add the options in `p
 
 Hyprland is started directly by **ly** (`ly@tty1.service`). UWSM is not used; the `uwsm start` block in `zsh/.zprofile` is commented out.
 
+## Quickshell (desktop shell)
+
+Quickshell is the active desktop shell for this Hyprland setup. It replaces the six legacy desktop utilities — Waybar (bar), SwayNC (notifications), SwayOSD (on-screen display), Wofi (launcher and pickers), Wlogout (power/session menus), and Hyprlock (lockscreen) — with a single QML-based shell.
+
+It is maintained as an independent Git submodule at `quickshell/` (remote: `https://github.com/dj8888/quickshell.git`) and is pinned to a specific commit; this config does not advance the submodule pointer. Hyprland starts it from `hypr/hyprland.lua` with `qs --daemonize --no-duplicate`.
+
+Major desktop functionality: bar, notifications, OSD, application launcher, clipboard and emoji pickers, wallpaper picker, power/session menu, and the secure Wayland session lockscreen (PAM authentication).
+
+After cloning, initialize the submodules:
+
+```bash
+git submodule update --init --recursive
+```
+
+To pull Quickshell updates when appropriate:
+
+```bash
+git submodule update --remote quickshell
+# then review and commit the new submodule pointer in this repo
+```
+
+Quickshell is installed from the AUR as `quickshell-git` (`yay -S quickshell-git`), which builds Quickshell from upstream Git against the system's installed Qt libraries. This is preferred over the prebuilt stable `quickshell` release package; after Qt upgrades, rebuild/reinstall `quickshell-git` to resolve any library or ABI incompatibility. This config additionally relies on `wl-clipboard`, `wtype`, `playerctl`, and `jq`, which remain listed below.
+
+### Keybindings
+
+| Key | Action |
+|-----|--------|
+| `Super+R` | Application launcher |
+| `Super+C` | Overview (window/task switcher) |
+| `Super+X` | Notifications |
+| `Super+V` | Clipboard picker |
+| `Super+.` | Emoji picker |
+| `Super+Shift+P` | Wallpaper picker |
+| `Super+Shift+L` | Power / session menu (lock, logout, suspend, reboot, shutdown) |
+| `Super+B` | Restart Quickshell |
+
 ### Desktop theming files
 
 These are tracked and deployed by the normal clone-into-`~/.config` flow (no extra step):
 
 | File | Purpose |
 |------|---------|
-| `fontconfig/fonts.conf` | aliases `Fira Code` → `FiraCode Nerd Font` and `FontAwesome` → `Font Awesome 7 Free` (waybar CSS) |
+| `fontconfig/fonts.conf` | aliases `Fira Code` → `FiraCode Nerd Font` and `FontAwesome` → `Font Awesome 7 Free` (kitty, Quickshell) |
 | `gtk-3.0/settings.ini`, `gtk-4.0/settings.ini` | GTK font/theme/cursor (Adwaita Sans 11, Orchis-Grey-Dark, Bibata) |
 | `qt5ct/qt5ct.conf` | Qt5: `Windows` style, Noto Sans 12, Breeze Dark icons; SpaceBlack/Kvantum does not apply to Qt5 here |
 | `qt6ct/qt6ct.conf` | Qt6: `kvantum` style, Adwaita Sans/Mono 11, Breeze Dark icons |
@@ -89,8 +126,7 @@ kwriteconfig6 --file kdeglobals --group General --key toolBarFont 'Adwaita Sans,
 ### Essential Hyprland
 - **hyprland**
 - **hyprpaper** (static wallpapers)
-- **hyprlock** (lock screen)
-- **hypridle** (idle/DPMS)
+- **hypridle** (idle/DPMS; locks via Quickshell)
 - **hyprshot** (screenshots; keybinds `mainMod+N` / `mainMod+Shift+N`)
 - **xdg-desktop-portal-hyprland** (screen sharing, file pickers)
 - **wev** (input debugging; optional)
@@ -102,19 +138,15 @@ kwriteconfig6 --file kdeglobals --group General --key toolBarFont 'Adwaita Sans,
 - **Hymission** (optional Mission Control): `hyprpm add https://github.com/gfhdhytghd/hymission` then `hyprpm enable hymission`. The config binds `Super+Tab` and a three-finger swipe up only when the plugin is loaded.
 
 ### Session / UI
-- **waybar** (bar)
-- **swaync** (notifications; `mainMod+X` toggles the panel, four-finger left/right gestures open/close it)
-- **swayosd** (volume/brightness on-screen display)
+- **Quickshell** (desktop shell — bar, notifications, OSD, launcher, pickers, power/session menu, lockscreen; provided by the `quickshell/` Git submodule)
 - **hyprmoncfg** (optional AUR tool: `yay -S hyprmoncfg`) for arranging monitors interactively. This repo does not use it; no generated monitor file is tracked. `hypr/hyprland.lua` loads `hypr/hyprmoncfg-monitors.lua` only if present.
-- **wofi** (app launcher, dmenu for cliphist/emoji)
-- **wlogout** (logout menu; `mainMod+Shift+L`)
 - **kitty** (terminal)
 - **tmux**, **zsh**, **yazi**
   - **tmux-sessionizer**: `tns` (shell alias) launches it; in tmux use **`prefix + s`** to open it in a new window. (`~/.config/hypr/scripts` is on `PATH` via `zsh/.zprofile`.)
   - **tmux-file-picker**: fuzzy file/dir picker inside tmux popups. See [tmux-file-picker](#tmux-file-picker) below. Requires **fzf** and **fd**.
-- **wl-clipboard** (required by cliphist, wofi-emoji, and the sxiv key-handler; provides `wl-copy`)
+- **wl-clipboard** (required by cliphist, the Quickshell emoji picker (`wl-copy`), and the sxiv key-handler; provides `wl-copy`)
 - **cliphist** (clipboard history; `mainMod+V`)
-- **wtype** (types selected text; required by wofi-emoji; `mainMod+.`)
+- **wtype** (types selected text; required by the Quickshell emoji picker; `Super+.`)
 - **playerctl** (media keys: play/pause, next, prev)
 - **ly** (display manager; optional if you start Hyprland another way)
 
@@ -134,7 +166,7 @@ kwriteconfig6 --file kdeglobals --group General --key toolBarFont 'Adwaita Sans,
 ### Theming
 - **qt6ct**, **qt5ct** (Qt theming)
 - **kvantum** — upstream theme: [Space](https://github.com/EliverLara/Space-kde). This repo also ships `Kvantum/SpaceBlack/`, a self-contained pure-black variant that keeps Space's transparency. `Kvantum/kvantum.kvconfig` is tracked and already selects `SpaceBlack`; activate manually if needed with `kvantummanager --set SpaceBlack` (revert: `--set Space`). The `kvantum` package is Qt6-only here; install `kvantum-qt5` if Qt5 apps should also use Kvantum.
-  - Only the `#16181d` surfaces and SVG fills become black; `transparent_dolphin_view`, `reduce_window_opacity=18`, and the 60% window alpha are preserved. Kitty/wofi/waybar remain the black-glass reference.
+  - Only the `#16181d` surfaces and SVG fills become black; `transparent_dolphin_view`, `reduce_window_opacity=18`, and the 60% window alpha are preserved. Kitty remains the black-glass reference.
   - `SpaceBlack.kvconfig` + `SpaceBlack.svg` and the `kvantum.kvconfig` selector are tracked; the upstream `Space/` directory stays ignored, so the custom theme is self-contained.
   - KDE apps use a separate icon theme from GTK. Set it with `kwriteconfig6 --file kdeglobals --group Icons --key Theme breeze-dark` (details in [Desktop theming files](#desktop-theming-files)); Dolphin then uses Breeze Dark folder/file icons. Dolphin's per-app color scheme is set in `~/.config/dolphinrc` with `[UiSettings] ColorScheme=BreezeDarkGrey` (not tracked; adopt it after setting up the symlink above). Breeze folder icons are tinted from the scheme's `Selection` color, which is why the grey accent lives in `color-schemes/BreezeDarkGrey.colors`.
 - **nwg-look** (e.g. theme: [Orchis](https://github.com/vinceliuice/Orchis-theme)). This config uses the black variant; from the Orchis repo run:
@@ -145,7 +177,7 @@ kwriteconfig6 --file kdeglobals --group General --key toolBarFont 'Adwaita Sans,
 - **Cursor (IDE)** — color theme: **Black Italic** ([jaakko.black](https://github.com/Jaakkko/vscode-black-theme))
 - **adwaita-fonts**, **adwaita-icon-theme** (used by the tracked GTK/Qt settings)
 - **noto-fonts**, **noto-fonts-cjk**, **noto-fonts-extra**, **noto-fonts-emoji** — the emoji package is separate; without it emoji fall back to Font Awesome's monochrome glyphs
-- **ttf-firacode-nerd** — patched Fira Code with icon glyphs. Required by `kitty.conf` (`font_family FiraCode Nerd Font`) for powerline separators and icons (nvim-web-devicons, tmux, waybar). Plain `ttf-fira-code` alone is *not* enough — kitty falls back silently to a glyphless font if only that's installed.
+- **ttf-firacode-nerd** — patched Fira Code with icon glyphs. Required by `kitty.conf` (`font_family FiraCode Nerd Font`) for powerline separators and icons (nvim-web-devicons, tmux). Plain `ttf-fira-code` alone is *not* enough — kitty falls back silently to a glyphless font if only that's installed.
   - **Known limitation — ligatures inside tmux:** FiraCode's ligatures (`->`, `-->`, `!=`, etc. rendered as single glyphs) don't shape inside tmux. tmux redraws the screen cell-by-cell, which breaks the contiguous character run kitty's shaper needs to substitute a ligature, so the raw ASCII is shown instead. This is not a missing-font or missing-glyph issue (icons and powerline separators still render fine in tmux) and there's no config fix — it's inherent to running a ligature-aware terminal through a multiplexer.
 - **otf-font-awesome**
 - **lsd** (fancy `ls`)
@@ -244,7 +276,6 @@ The dGPU stays in low-power idle until a script needs it. `faster-whisper-server
 | `Super+A` | `ponti-ai-local.sh oneshot` | **Ponti — one-shot.** Voice question, single answer, no memory. Toggle: 1st press records, 2nd press transcribes → asks gemma3:4b → speaks reply, then unloads ollama + whisper. |
 | `Super+Shift+A` | `ponti-ai-local.sh chat` | **Ponti — conversation.** Same toggle, but keeps chat history at `~/.local/state/ponti/conversation.json`. Auto-resets after 10 min idle. Say "bye ponti" / "end conversation" / "goodbye" to end and unload. |
 | `Super+Ctrl+A` | `ponti-end.sh` | **Stop Ponti** manually — clear conversation, unload ollama + whisper. |
-| `Super+X` | `swaync-client -t` | Toggle the notification panel. |
 
 ### Ponti modes & conversation state
 
